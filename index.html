@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DROPZONE — File Uploader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Floating blobs background -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <div class="logo">DROP<span>ZONE</span></div>
+      <div class="header-meta">
+        <span class="badge" id="file-count-badge">0 files</span>
+        <span class="badge badge-size" id="total-size-badge">0 KB</span>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main">
+
+      <!-- ── DROP ZONE ── -->
+      <div class="dropzone" id="dropzone">
+        <!-- Animated corner brackets -->
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <!-- Drop zone inner content -->
+        <div class="dz-inner" id="dz-inner">
+          <div class="dz-icon-wrap">
+            <div class="dz-orbit"></div>
+            <div class="dz-icon" id="dz-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <path d="M24 32V16M24 16L16 24M24 16L32 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 36C5.33 34.67 4 32.33 4 29c0-4.97 4.03-9 9-9 .34 0 .67.02 1 .05C15.16 16.44 19.3 14 24 14c6.63 0 12 5.37 12 12h1c3.31 0 6 2.69 6 6s-2.69 6-6 6H8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="dz-text">
+            <div class="dz-title" id="dz-title">Drop files anywhere</div>
+            <div class="dz-sub" id="dz-sub">or <span class="dz-browse" id="dz-browse">browse files</span></div>
+          </div>
+          <div class="dz-limits">
+            <span class="limit-pill">Max 50 MB / file</span>
+            <span class="limit-pill">Any format</span>
+            <span class="limit-pill">Multiple files</span>
+          </div>
+        </div>
+
+        <!-- Hidden input -->
+        <input type="file" id="file-input" multiple hidden />
+      </div>
+
+      <!-- ── CONTROLS ROW ── -->
+      <div class="controls-row" id="controls-row" style="display:none">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="image">Images</button>
+          <button class="tab" data-filter="video">Videos</button>
+          <button class="tab" data-filter="document">Docs</button>
+          <button class="tab" data-filter="other">Other</button>
+        </div>
+        <div class="controls-right">
+          <button class="ctrl-btn" id="upload-all-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Upload All
+          </button>
+          <button class="ctrl-btn ctrl-danger" id="clear-all-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- ── FILE LIST ── -->
+      <div class="file-list" id="file-list"></div>
+
+      <!-- ── SUMMARY FOOTER ── -->
+      <div class="summary" id="summary" style="display:none">
+        <div class="summary-stat">
+          <div class="summary-val" id="sum-total">0</div>
+          <div class="summary-label">Total Files</div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-stat">
+          <div class="summary-val" id="sum-done">0</div>
+          <div class="summary-label">Uploaded</div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-stat">
+          <div class="summary-val" id="sum-failed">0</div>
+          <div class="summary-label">Failed</div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-stat">
+          <div class="summary-val" id="sum-size">0 KB</div>
+          <div class="summary-label">Total Size</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <div class="lightbox-name" id="lightbox-name"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/fileStore.js"></script>
+  <script src="js/uploader.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/dropzone.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
